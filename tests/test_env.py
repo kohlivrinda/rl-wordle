@@ -3,7 +3,7 @@ from src.environment.wordle_env import WordleEnv
 
 # Test 1: Basic episode flow
 vocab = Vocabulary('data/words_5letter.txt', size=100, seed=42)
-env = WordleEnv(vocabulary=vocab, epsilon=1.0, seed=42)
+env = WordleEnv(vocabulary=vocab, epsilon=1, seed=42)
 
 obs, info = env.reset()
 print(obs.shape)  # Should be (871,)
