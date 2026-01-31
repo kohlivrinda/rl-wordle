@@ -1,6 +1,6 @@
 
 import numpy as np
-from .utils.constants import WORD_LENGTH, ALPHABET
+from src.utils.constants import WORD_LENGTH, ALPHABET
 import os
 import logging
 import random
@@ -49,8 +49,9 @@ class Vocabulary:
     
     def get_index(self, word: str) -> int:
         word = word.upper()
-        if not word in self._word_to_idx:
+        if word not in self._word_to_idx:
             raise ValueError(f"Word '{word}' not in vocab")
+            
         return self._word_to_idx[word]
     
     def sample(self) -> str:

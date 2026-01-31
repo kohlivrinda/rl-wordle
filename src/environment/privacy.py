@@ -1,16 +1,17 @@
 import numpy as np
-from utils.constants import Tile, EPSILON_INFINITY
+from src.utils.constants import Tile, EPSILON_INFINITY
 import math
 
 
 class LDPMechanism:
     def __init__(self, epsilon: float, seed: int | None = None):
-        if not(epsilon <= 0 or epsilon == EPSILON_INFINITY):
+        if not(epsilon > 0 or epsilon == EPSILON_INFINITY):
             raise ValueError(f"Epsilon must be positive, got {epsilon}")
         self._epsilon = epsilon
         self._rng = np.random.default_rng(seed)
-        self._p_truthful = self._compute_probability()
         self._all_tiles = [Tile.CORRECT, Tile.ABSENT, Tile.PRESENT]
+        self._p_truthful = self._compute_probability()
+
 
     def _compute_probability(self) -> float:
         "ldp: p(ε) = exp(ε/k) / (exp(ε/k) + (k-1))"
