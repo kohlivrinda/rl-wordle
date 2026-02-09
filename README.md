@@ -1,6 +1,6 @@
 # rl-wordle: can rl learn with noisy feedback?
 
-Wordle is pretty fun for RL:
+Wordle as an rl env:
 - huge action space  
 - short episodes  
 - super sparse rewards (you only get +1 if you guess the word) 
